@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air New Zealand — Strategic Management Tutor</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0D1B2A;color:#fff;min-height:100vh}
+.hdr{background:#0D1B2A;border-bottom:3px solid #00B4D8;padding:0.9rem 1.25rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.logo{width:40px;height:40px;border-radius:50%;background:#00B4D8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0D1B2A;flex-shrink:0}
+.hdr-t{font-size:0.95rem;color:#fff;font-weight:700}
+.hdr-s{font-size:0.72rem;color:#7B96B2;margin-top:1px}
+.wrap{max-width:720px;margin:0 auto;padding:1.5rem 1.1rem 4rem}
+.prog-meta{display:flex;justify-content:space-between;margin-bottom:5px}
+.prog-lbl{font-size:10px;font-weight:700;color:#7B96B2;letter-spacing:0.06em}
+.prog-pct{font-size:10px;color:#00B4D8;font-weight:700}
+.prog-track{height:4px;background:#1E3A5C;border-radius:2px;overflow:hidden;margin-bottom:1.4rem}
+.prog-fill{height:100%;background:#00B4D8;border-radius:2px;transition:width 0.5s ease}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 13px;border-radius:20px;background:#162B44;color:#00B4D8;border:1px solid rgba(0,180,216,0.35);margin-bottom:0.75rem}
+.stitle{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:0.45rem;line-height:1.3}
+.sintro{font-size:0.88rem;color:#94A3B8;line-height:1.75;margin-bottom:1.1rem}
+.qcard{background:#162B44;border-radius:0 10px 10px 0;border:1px solid rgba(0,180,216,0.2);border-left:4px solid #00B4D8;padding:0.9rem 1.1rem;margin-bottom:0.9rem}
+.qlbl{font-size:9px;font-weight:800;color:#00B4D8;letter-spacing:0.1em;margin-bottom:0.45rem}
+.qtext{font-size:0.87rem;color:#CBD5E1;line-height:1.8;white-space:pre-line}
+textarea{width:100%;min-height:110px;background:#1A2D42;border:1px solid #2D4A6A;border-radius:8px;color:#fff;font-size:0.9rem;font-family:inherit;padding:0.8rem 0.95rem;resize:vertical;line-height:1.65;transition:border-color 0.2s;margin-bottom:0.75rem}
+textarea:focus{outline:none;border-color:#00B4D8;box-shadow:0 0 0 3px rgba(0,180,216,0.12)}
+textarea::placeholder{color:#3D5A78}
+.brow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font-size:0.875rem;font-family:inherit;border-radius:7px;cursor:pointer;padding:0.52rem 1.2rem;border:1px solid #2D4A6A;background:#162B44;color:#CBD5E1;font-weight:600;transition:all 0.15s}
+button:hover{background:#1E3A5C;border-color:#4A6A8A}
+button.pri{background:#0096C7;border-color:#0096C7;color:#fff}
+button.pri:hover{background:#007BA8}
+button.suc{background:#059669;border-color:#059669;color:#fff}
+button.suc:hover{background:#047857}
+.sc{font-size:11px;color:#3D5A78;margin-left:auto}
+.fb{background:#0A1E33;border:1px solid #1E3A5C;border-radius:10px;padding:1rem 1.1rem;margin-top:0.85rem;animation:fi 0.35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.fblbl{font-size:9px;font-weight:800;color:#059669;letter-spacing:0.1em;margin-bottom:0.45rem}
+.fbtext{font-size:0.9rem;color:#CBD5E1;line-height:1.8}
+.fbtext strong{color:#00B4D8;font-weight:600}
+.thinking{display:flex;align-items:center;gap:10px;padding:0.9rem 1.1rem;background:#0A1E33;border:1px solid #1E3A5C;border-radius:10px;margin-top:0.85rem}
+.thinking span{font-size:0.88rem;color:#7B96B2}
+.dots{display:inline-flex;gap:4px;margin-left:2px}
+.dots i{width:6px;height:6px;background:#00B4D8;border-radius:50%;display:inline-block;animation:db 1.2s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.2s}
+.dots i:nth-child(3){animation-delay:.4s}
+@keyframes db{0%,80%,100%{transform:scale(0.5);opacity:0.4}40%{transform:scale(1);opacity:1}}
+.intro{text-align:center;padding:2rem 0.5rem}
+.ilogo{width:68px;height:68px;border-radius:50%;background:#00B4D8;margin:0 auto 1.1rem;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#0D1B2A}
+.intro h2{font-size:1.6rem;color:#fff;font-weight:800;margin-bottom:0.55rem;line-height:1.25}
+.intro p{font-size:0.92rem;color:#94A3B8;line-height:1.75;max-width:460px;margin:0 auto 1.6rem}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:1.75rem}
+.pill{background:#162B44;border:1px solid #2D4A6A;border-radius:20px;padding:4px 12px;font-size:0.76rem;color:#7B96B2}
+.rpt-hdr{background:#162B44;border:1px solid #2D4A6A;border-top:3px solid #00B4D8;border-radius:10px;padding:1.1rem;margin-bottom:0.9rem}
+.rpt-t{font-size:1.15rem;font-weight:800;color:#fff;margin-bottom:0.2rem}
+.rpt-s{font-size:0.78rem;color:#7B96B2}
+.rsec{background:#162B44;border:1px solid #2D4A6A;border-radius:10px;padding:0.95rem 1.1rem;margin-bottom:0.7rem}
+.rslbl{font-size:9px;font-weight:800;color:#00B4D8;letter-spacing:0.1em;margin-bottom:0.55rem}
+.rsblk{margin-bottom:0.55rem}
+.rsblk:last-child{margin-bottom:0}
+.rshl{font-size:10px;font-weight:700;color:#7B96B2;margin-bottom:0.2rem;letter-spacing:0.04em;text-transform:uppercase}
+.rsbody{font-size:0.87rem;color:#CBD5E1;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">ANZ</div>
+  <div>
+    <div class="hdr-t">Strategic Management Tutor</div>
+    <div class="hdr-s">Air New Zealand Case Study &nbsp;·&nbsp; BUSN 101</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="prog-meta">
+    <span class="prog-lbl" id="plbl">READY TO BEGIN</span>
+    <span class="prog-pct" id="ppct"></span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  <div id="main"></div>
+</div>
+
+<script>
+const has = (txt, words) => words.some(w => txt.toLowerCase().includes(w.toLowerCase()));
+
+const FEEDBACK = {
+  mission: (a) => {
+    let f = "";
+    if (has(a, ["sustainab","environment","carbon","green","emission"])) {
+      f += "You've picked up on one of the most strategically significant themes for Air NZ right now — sustainability is genuinely central to their identity as a national ambassador, and it shapes real investment decisions. ";
+    } else {
+      f += "Sustainability is worth adding to your thinking here — as NZ's national carrier and global ambassador, Air NZ faces real pressure to lead on this, which directly shapes strategic priorities. ";
+    }
+    if (has(a, ["domestic","local route","regional","connectivity"])) {
+      f += "Excellent insight on domestic connectivity — this is a core tension in Air NZ's strategy because they operate some routes that aren't commercially viable but are socially essential, which only makes sense given their mission. ";
+    }
+    if (has(a, ["brand","experience","premium","customer","quality","service"])) {
+      f += "Strong point on brand and customer experience — the 'world's most loveable airline' vision demands consistency at every touchpoint, which is enormously expensive to sustain. ";
+    }
+    if (has(a, ["profit","shareholder","revenue","financial","cost"])) {
+      f += "Commercial performance is important, but be careful not to let it crowd out the mission-driven priorities — Air NZ's 52% government ownership means some decisions are made for national, not commercial, reasons. ";
+    }
+    f += "Overall, your answer shows good instinct for connecting mission to priorities — this is exactly the kind of thinking that separates strategic managers from operational ones. Next we'll look at the external environment that shapes what's actually possible for Air NZ.";
+    return f;
+  },
+
+  environment: (a) => {
+    let f = "";
+    if (has(a, ["fuel","oil","energy","cost"])) {
+      f += "Fuel cost volatility is an excellent choice — it's one of the most significant and least controllable cost drivers for any airline, and Air NZ's exposure is acute because they can't easily switch suppliers or hedge indefinitely. ";
+    }
+    if (has(a, ["jetstar","qantas","competition","low.cost","budget","rival"])) {
+      f += "You've correctly identified competition, particularly from low-cost carriers, as a major threat — Jetstar's presence on key NZ domestic routes creates constant price pressure that directly challenges Air NZ's differentiation strategy. ";
+    }
+    if (has(a, ["covid","pandemic","travel","recover","behaviour"])) {
+      f += "Post-COVID travel behaviour shifts are a really perceptive observation — the rise of 'revenge travel' and changing preferences for premium vs budget have created both threats and opportunities simultaneously. ";
+    }
+    if (has(a, ["sustainab","carbon","emission","regulation","climate","environment"])) {
+      f += "Environmental regulation is an astute threat to identify — incoming carbon pricing and emission standards could significantly increase operating costs for all airlines, potentially reshaping the competitive landscape. ";
+    }
+    if (has(a, ["tourism","asia","pacific","opportunity","grow","expand","market"])) {
+      f += "The Pacific and Asian tourism opportunity is exactly right — NZ's post-COVID tourism recovery and growing middle-class travel demand from Asia represent genuine growth vectors for Air NZ's international routes. ";
+    }
+    if (!has(a, ["fuel","jetstar","qantas","competition","carbon","regulation"])) {
+      f += "A couple of factors worth adding: fuel price volatility (25-30% of operating costs) and intensifying competition from Jetstar on domestic routes are two of the most immediate strategic threats Air NZ faces. ";
+    }
+    f += "Good environmental analysis is about prioritising — you can't respond to everything, so identifying which forces are most urgent is exactly what strategic managers do. Up next: we'll look inside the organisation at Air NZ's own strengths and capabilities.";
+    return f;
+  },
+
+  internal: (a) => {
+    let f = "";
+    if (has(a, ["government","state","public","ownership","52","stake","rescue","bailout"])) {
+      f += "Government ownership is a genuinely powerful choice — it provides a financial backstop that no private competitor can match, as the $900m COVID rescue proved. The strategic implication is enormous: Air NZ can take long-term risks that Jetstar simply cannot. ";
+    }
+    if (has(a, ["brand","reputation","loveable","perception","trust","image"])) {
+      f += "Brand is an excellent answer — it took decades to build and is deeply embedded in NZ national identity, which makes it extraordinarily hard to replicate. A competitor can copy a route or a seat configuration, but not a brand that feels like it belongs to a whole country. ";
+    }
+    if (has(a, ["airpoints","loyalty","member","reward","frequent"])) {
+      f += "The Airpoints ecosystem is a sharp pick — with 3.5 million members in a country of 5 million people, it creates switching costs and data advantages that are essentially impossible for a new entrant to replicate quickly. ";
+    }
+    if (has(a, ["route","domestic","monopoly","network","regional"])) {
+      f += "Domestic route dominance is a strong strategic asset — on many regional NZ routes, Air NZ effectively has no viable competition, which gives them pricing power and scheduling control that is structurally protected. ";
+    }
+    f += "The key concept here is <strong>sustainable</strong> competitive advantage — it's not enough to be good at something, it has to be hard to copy. The best answers combine multiple strengths that reinforce each other, because that combination is harder to replicate than any single element alone. Next, we'll use these insights to make a strategic choice about Air NZ's future direction.";
+    return f;
+  },
+
+  formulation: (a) => {
+    let f = "";
+    if (has(a, ["option a","premium","differentiat","experience","cabin","quality","luxury"])) {
+      f += "Choosing to double down on differentiation is well-reasoned — Air NZ's whole competitive position depends on justifying a price premium, and every dilution of that experience erodes the core strategy. Porter would call this committing fully to avoid being 'stuck in the middle.' ";
+    }
+    if (has(a, ["option b","route","expand","pacific","asia","network","grow","market share"])) {
+      f += "Route expansion is a legitimate strategic lever — reducing dependence on the NZ domestic market makes long-term sense, and Pacific rim growth is real. The risk is that Air NZ competes against much larger airlines on their home turf, where scale advantages matter enormously. ";
+    }
+    if (has(a, ["option c","sustainab","net.zero","carbon","green","environment","emission"])) {
+      f += "Sustainability leadership is a bold and strategically interesting choice — being first mover on credible net-zero commitments could become a genuine differentiator as regulation tightens and environmentally-conscious travellers grow as a segment. The risk is that it's expensive and hard to verify. ";
+    }
+    if (has(a, ["combin","all three","mix","both","elements","together"])) {
+      f += "Combining elements shows sophisticated strategic thinking — in reality, Air NZ does pursue all three simultaneously. The challenge is resource allocation: doing three things at once requires clear prioritisation of where the most investment goes first. ";
+    }
+    if (has(a, ["stuck in the middle","porter","generic","cost leadership","focus"])) {
+      f += "Excellent use of Porter's framework — 'stuck in the middle' is exactly the risk Air NZ faces if it tries to compete on price while maintaining a premium experience. Committing to one lane is strategically cleaner, even if it feels limiting. ";
+    }
+    f += "Whatever your recommendation, the key strategic principle is that <strong>choice requires sacrifice</strong> — a strategy that tries to do everything typically does nothing well. The panel assessing your answer isn't looking for the 'right' option, they're looking for clear reasoning about trade-offs. Final stage: how do you know if the strategy is actually working?";
+    return f;
+  },
+
+  evaluation: (a) => {
+    let f = "";
+    const kpis = [];
+    if (has(a, ["nps","net promoter","customer satisfaction","satisfaction score"])) kpis.push("NPS");
+    if (has(a, ["carbon","emission","sustainab","intensity","co2","footprint"])) kpis.push("emissions");
+    if (has(a, ["rask","revenue per","seat km","yield","revenue"])) kpis.push("RASK");
+    if (has(a, ["on.time","punctual","delay","performance"])) kpis.push("on-time performance");
+    if (has(a, ["airpoints","loyalty","member","retention"])) kpis.push("Airpoints");
+    if (has(a, ["profit","margin","cost","financial","ebit"])) kpis.push("financial metrics");
+    if (has(a, ["employee","staff","engagement","culture","people"])) kpis.push("employee engagement");
+
+    if (kpis.length >= 2) {
+      f += `You've identified ${kpis.join(" and ")} as key metrics — that's solid thinking. The power of the Balanced Scorecard is that it stops managers optimising just one dimension (usually profit) at the expense of the others. `;
+    } else {
+      f += "Good start — the Balanced Scorecard principle is that strategy needs to be measured across four dimensions: financial (RASK, margin), customer (NPS, on-time performance), internal process (fleet utilisation, digital adoption), and learning & growth (employee engagement, carbon intensity). A single KPI tells an incomplete story. ";
+    }
+    if (has(a, ["balanced scorecard","four perspective","scorecard","kaplan"])) {
+      f += "Excellent — explicitly connecting your KPIs to the Balanced Scorecard framework shows you understand why measurement needs to be multi-dimensional, not just financially focused. ";
+    }
+    if (!has(a, ["employee","staff","engagement","people","culture"])) {
+      f += "One often-overlooked KPI: employee engagement. For a differentiation strategy that depends on exceptional service, staff culture is a leading indicator — if engagement drops, customer experience follows within 12-18 months. ";
+    }
+    f += "<strong>Congratulations — you've just completed a full strategic analysis of Air New Zealand.</strong> You've worked through mission and vision, environmental analysis, internal capabilities, strategic choices, and performance measurement. That is the complete strategic management process. Well done.";
+    return f;
+  }
+};
+
+const ST = [
+  {
+    id:"mission",
+    badge:"Stage 1 of 5 — Mission & Vision",
+    title:"What is Air New Zealand trying to achieve?",
+    intro:"Every strategic management process starts with purpose. Before analysing the environment or choosing a strategy, leaders must be clear on mission (why we exist) and vision (where we're going).",
+    prompt:`Air New Zealand's vision is to be "the world's most loveable airline." Their mission centres on connecting New Zealanders to each other and the world — and acting as an ambassador for NZ on the global stage.
+
+Based on this, what do you think Air New Zealand's top 2–3 strategic priorities should be? Think carefully about what this mission actually demands of the business.`,
+    ph:"e.g. Maintaining strong domestic routes even when unprofitable, building an internationally recognised brand, leading on sustainability as a national ambassador..."
+  },
+  {
+    id:"environment",
+    badge:"Stage 2 of 5 — Environmental Analysis",
+    title:"What external forces shape Air New Zealand's strategy?",
+    intro:"Once we know where an organisation wants to go, we analyse the environment it operates in. PESTEL helps identify the threats and opportunities that strategy must respond to.",
+    prompt:`Think about the external environment Air New Zealand faces today. Consider:
+
+• Political/regulatory — NZ government ownership, international aviation rules
+• Economic — NZ tourism, fuel costs, exchange rates
+• Social — changing travel behaviours post-COVID
+• Technological — AI, sustainable aviation fuels
+• Environmental — carbon emissions pressure
+• Competitive — Qantas, Jetstar, low-cost carriers
+
+Identify the TWO biggest external threats and ONE major opportunity for Air New Zealand right now.`,
+    ph:"e.g. Rising fuel costs and Jetstar competition are the biggest threats; growth in premium Pacific tourism is a major opportunity..."
+  },
+  {
+    id:"internal",
+    badge:"Stage 3 of 5 — Internal Analysis",
+    title:"What are Air New Zealand's core strengths?",
+    intro:"Strategy isn't just about external forces — it's about what the organisation is uniquely good at. Internal analysis identifies capabilities that can be turned into sustainable competitive advantage.",
+    prompt:`Air New Zealand's key internal strengths include:
+
+• A globally recognised brand (consistently rated one of the world's best airlines)
+• Dominant position on many NZ domestic routes
+• Government backing (NZ Government holds ~52% stake)
+• Award-winning in-flight experience and safety record
+• Airpoints loyalty programme with 3.5+ million members
+
+Which of these is Air New Zealand's single most important source of competitive advantage — and why is it hard for a competitor to copy?`,
+    ph:"e.g. I think their government backing is most important because it provides financial security that Jetstar or AirAsia could never match — it's structurally uncopyable..."
+  },
+  {
+    id:"formulation",
+    badge:"Stage 4 of 5 — Strategy Formulation",
+    title:"What strategic direction should Air New Zealand take?",
+    intro:"Strategy formulation is where analysis turns into choices. Using Porter's Generic Strategies, leaders decide how to compete — and what they're willing to trade off to do so.",
+    prompt:`Air New Zealand faces a strategic choice for the next 5 years:
+
+Option A — Double down on premium differentiation: invest heavily in premium cabins, customer experience, and the NZ brand story to justify higher fares.
+
+Option B — Expand aggressively into new routes: launch more Pacific and Asian routes to grow market share and reduce dependence on NZ domestic.
+
+Option C — Lead on sustainability: become the first major airline to commit to a credible net-zero pathway, attracting eco-conscious travellers and future-proofing against regulation.
+
+Which option would you recommend and why? You can combine elements.`,
+    ph:"e.g. I'd recommend Option A because Air NZ's brand means they can charge premium prices — competing on routes alone would pit them against much larger airlines..."
+  },
+  {
+    id:"evaluation",
+    badge:"Stage 5 of 5 — Implementation & Evaluation",
+    title:"How does Air New Zealand measure strategic success?",
+    intro:"Even the best strategy fails without execution. KPIs and the Balanced Scorecard turn strategic intentions into measurable accountability — so organisations know if it's actually working.",
+    prompt:`You're on Air New Zealand's strategy team. You've committed to a differentiation strategy — premium customer experience and sustainability leadership.
+
+Propose THREE specific, measurable KPIs you would track over the next 3 years to know if the strategy is working. For each, briefly explain why it matters.`,
+    ph:"1. Net Promoter Score (NPS) — measures customer loyalty, central to a premium strategy.\n2. Carbon emissions per passenger km — tracks sustainability progress.\n3. ..."
+  }
+];
+
+let cur = -1, ans = {}, fbs = {};
+
+function upProg() {
+  const pct = cur < 0 ? 0 : Math.round(((cur + 1) / ST.length) * 100);
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('ppct').textContent = cur < 0 ? '' : pct + '% complete';
+  document.getElementById('plbl').textContent = cur < 0 ? 'READY TO BEGIN' : `STAGE ${cur + 1} OF ${ST.length}`;
+}
+
+function showIntro() {
+  cur = -1; upProg();
+  document.getElementById('main').innerHTML = `
+<div class="intro">
+  <div class="ilogo">ANZ</div>
+  <h2>Air New Zealand<br>Strategy Tutor</h2>
+  <p>Work through all five stages of the strategic management process. Answer each question in your own words, get personalised feedback, then see your complete strategy report.</p>
+  <div class="pills">
+    <span class="pill">01 · Mission & Vision</span>
+    <span class="pill">02 · Environmental Analysis</span>
+    <span class="pill">03 · Internal Analysis</span>
+    <span class="pill">04 · Strategy Formulation</span>
+    <span class="pill">05 · Implementation & Evaluation</span>
+  </div>
+  <button class="pri" onclick="goTo(0)" style="font-size:1rem;padding:0.7rem 2rem">Begin Analysis →</button>
+</div>`;
+}
+
+function goTo(i) {
+  cur = i; upProg();
+  if (cur >= ST.length) { showReport(); return; }
+  const s = ST[cur], sv = ans[s.id] || '', fb = fbs[s.id] || '';
+  document.getElementById('main').innerHTML = `
+<div class="badge">${s.badge}</div>
+<div class="stitle">${s.title}</div>
+<div class="sintro">${s.intro}</div>
+<div class="qcard"><div class="qlbl">YOUR QUESTION</div><div class="qtext">${s.prompt}</div></div>
+<textarea id="ans" rows="5" placeholder="${s.ph}">${sv}</textarea>
+<div class="brow" id="brow">
+  <button class="pri" id="subbtn" onclick="doSubmit()">Get feedback</button>
+  ${fb ? `<button class="suc" onclick="advance()">${cur < ST.length - 1 ? 'Next stage →' : 'View my report →'}</button>` : ''}
+  <span class="sc">${cur + 1} / ${ST.length}</span>
+</div>
+<div id="fbarea">${fb ? `<div class="fb"><div class="fblbl">FEEDBACK</div><div class="fbtext">${fb}</div></div>` : ''}</div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function doSubmit() {
+  const s = ST[cur], a = document.getElementById('ans').value.trim();
+  if (a.length < 20) { alert('Please write a more complete answer before getting feedback.'); return; }
+  ans[s.id] = a;
+  const btn = document.getElementById('subbtn');
+  btn.disabled = true;
+  document.getElementById('fbarea').innerHTML = `<div class="thinking"><div class="dots"><i></i><i></i><i></i></div><span>Analysing your answer...</span></div>`;
+
+  setTimeout(() => {
+    const fb = FEEDBACK[s.id](a);
+    fbs[s.id] = fb;
+    document.getElementById('fbarea').innerHTML = `<div class="fb"><div class="fblbl">FEEDBACK</div><div class="fbtext">${fb}</div></div>`;
+    btn.disabled = false;
+    const row = document.getElementById('brow');
+    const nb = document.createElement('button');
+    nb.className = 'suc';
+    nb.innerHTML = cur < ST.length - 1 ? 'Next stage →' : 'View my report →';
+    nb.onclick = advance;
+    row.insertBefore(nb, row.children[1]);
+  }, 1200);
+}
+
+function advance() {
+  const el = document.getElementById('ans');
+  if (el) ans[ST[cur].id] = el.value.trim();
+  goTo(cur + 1);
+}
+
+function showReport() {
+  upProg();
+  const cards = ST.map(s => `
+<div class="rsec">
+  <div class="rslbl">${s.badge.split(' — ')[1].toUpperCase()}</div>
+  <div class="rsblk"><div class="rshl">Your answer</div><div class="rsbody">${(ans[s.id] || '(not answered)').replace(/\n/g, '<br>')}</div></div>
+  ${fbs[s.id] ? `<div class="rsblk"><div class="rshl">Feedback</div><div class="rsbody">${fbs[s.id]}</div></div>` : ''}
+</div>`).join('');
+  document.getElementById('main').innerHTML = `
+<div class="rpt-hdr">
+  <div class="rpt-t">Your Strategic Analysis — Air New Zealand</div>
+  <div class="rpt-s">All five stages complete &nbsp;·&nbsp; BUSN 101</div>
+</div>
+${cards}
+<div style="display:flex;gap:8px;margin-top:1.1rem;flex-wrap:wrap">
+  <button onclick="showIntro()">Start again</button>
+  <button class="pri" onclick="window.print()">Print / Save PDF</button>
+</div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+showIntro();
+</script>
+</body>
+</html>
